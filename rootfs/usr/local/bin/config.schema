@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/lite-borg-server.schema.json",
+  "title": "Lite Borg Server Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "repositories"
+  ],
+  "properties": {
+    "repositories": {
+      "type": "array",
+      "description": "Backup repositories.",
+      "items": {
+        "$ref": "#/$defs/repository"
+      }
+    }
+  },
+  "$defs": {
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "sshKey"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the repository. Should be unique and only contain alphanumeric characters, dots, underscores, and hyphens.",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "sshKey": {
+          "type": "string",
+          "description": "An OpenSSH public key on one line.",
+          "pattern": "^(?:ssh-(?:ed25519|mldsa44-ed25519|rsa)|sk-ssh-ed25519@openssh\\.com|ecdsa-sha2-nistp(?:256|384|521)|sk-ecdsa-sha2-nistp256@openssh\\.com) [A-Za-z0-9+/]+={0,2}(?: [^\\r\\n]*)?$"
+        },
+        "appendOnly": {
+          "type": "boolean",
+          "description": "If true, the repository will be append-only."
+        },
+        "storageQuota": {
+          "type": "string",
+          "description": "Optional quota using a binary-size-style unit, for example 5G or 1.5T.",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?[KMGTPE]$"
+        }
+      }
+    }
+  }
+}
