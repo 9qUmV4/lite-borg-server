@@ -25,6 +25,8 @@ USER backup
 VOLUME ["/keys"]
 VOLUME ["/backup"]
 EXPOSE 2222
+HEALTHCHECK --interval=10s --timeout=2s --start-period=10s --retries=3 \
+    CMD nc -z -w 1 127.0.0.1 2222
 
 USER root
 ENTRYPOINT ["/usr/local/bin/entrypoint-root.sh"]

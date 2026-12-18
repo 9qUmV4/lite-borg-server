@@ -1,0 +1,35 @@
+services:
+  server:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    volumes:
+      - type: bind
+        source: "${TEST_WORKDIR:?TEST_WORKDIR must be set}/config"
+        target: /config
+        read_only: true
+      - server-backup:/backup
+      - server-keys:/keys
+    expose:
+      - "2222"
+
+  client:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    entrypoint:
+      - /bin/sh
+      - -c
+    command:
+      - sleep infinity
+    depends_on:
+      server:
+        condition: service_healthy
+    volumes:
+      - type: bind
+        source: "${TEST_WORKDIR:?TEST_WORKDIR must be set}"
+        target: /test
+
+volumes:
+  server-backup:
+  server-keys:

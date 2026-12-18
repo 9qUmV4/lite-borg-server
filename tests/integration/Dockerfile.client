@@ -1,0 +1,7 @@
+FROM alpine:3.25.1
+
+RUN apk add --no-cache \
+    borgbackup=1.4.5-r1 \
+    openssh-client-default=10.6_p2-r0
+
+COPY client-tests.sh /usr/local/bin/client-tests.sh
