@@ -2,6 +2,8 @@ name: Publish container
 
 on:
   push:
+    branches:
+      - main
     tags:
       - "v*.*.*"
 
@@ -39,10 +41,10 @@ jobs:
           images: ghcr.io/${{ github.repository }}
           flavor: latest=auto
           tags: |
-            type=semver,pattern={{version}}
-            type=semver,pattern={{major}}.{{minor}}
-            type=semver,pattern={{major}}
-            type=sha
+            type=semver,pattern={{version}},enable=${{ github.ref_type == 'tag' }}
+            type=semver,pattern={{major}}.{{minor}},enable=${{ github.ref_type == 'tag' }}
+            type=semver,pattern={{major}},enable=${{ github.ref_type == 'tag' }}
+            type=raw,value=${{ github.sha }},enable=${{ github.ref_type == 'branch' }}
 
       - name: Build and publish image
         uses: docker/build-push-action@v6
