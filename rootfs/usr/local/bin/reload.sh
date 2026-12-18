@@ -8,7 +8,7 @@ if [ "$(id -un)" != "backup" ]; then
     exit 1
 fi
 
-CONFIG_FILE="/config/lbs.json"
+CONFIG_FILE="/config/lite-borg-server.json"
 SCHEMA_FILE="/usr/local/bin/config.schema"
 AUTHORIZED_KEYS="/run/user/backup/authorized_keys"
 REPOSITORIES_PATH="/backup"

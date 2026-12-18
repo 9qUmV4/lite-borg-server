@@ -18,7 +18,7 @@ cleanup() {
         "$TEST_WORKDIR/append-only-key.pub" \
         "$TEST_WORKDIR/standard-key" \
         "$TEST_WORKDIR/standard-key.pub" \
-        "$TEST_WORKDIR/config/lbs.json" \
+        "$TEST_WORKDIR/config/lite-borg-server.json" \
         "$TEST_WORKDIR/data/payload.txt"
     rmdir \
         "$TEST_WORKDIR/config" \
@@ -41,8 +41,8 @@ printf \
     '{"repositories":[{"name":"append-only","sshKey":"%s","appendOnly":true},{"name":"standard","sshKey":"%s"}]}\n' \
     "$(cat "$TEST_WORKDIR/append-only-key.pub")" \
     "$(cat "$TEST_WORKDIR/standard-key.pub")" \
-    >"$TEST_WORKDIR/config/lbs.json"
-chmod 644 "$TEST_WORKDIR/config/lbs.json"
+    >"$TEST_WORKDIR/config/lite-borg-server.json"
+chmod 644 "$TEST_WORKDIR/config/lite-borg-server.json"
 
 printf '%s\n' "container integration test payload" >"$TEST_WORKDIR/data/payload.txt"
 
