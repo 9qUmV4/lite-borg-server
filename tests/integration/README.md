@@ -21,8 +21,8 @@ From the repository root, run:
 The script builds both images, generates two `mldsa44-ed25519` client key pairs
 inside the client container, and creates a temporary configuration and test
 payload. It then starts the services and waits for the server's SSH healthcheck
-to pass before reloading the config as the `backup` user and running the Borg
-client checks.
+to pass, verifies that startup loaded the config, reloads it as the `backup`
+user, and runs the Borg client checks.
 
 The keys and test configuration are created in a temporary directory, not
 stored in the repository. On exit, the script stops the services, removes the
@@ -32,10 +32,11 @@ Compose volumes, and deletes the temporary files.
 
 The test verifies that:
 
-1. The server container starts and its SSH healthcheck passes.
-2. Reloading the config creates authorized-key entries restricted to their
-   configured repositories, including `--append-only` for the append-only
-   repository.
+1. The server container starts, its SSH healthcheck passes, and startup loads
+   the repository config.
+2. The startup-loaded authorized-key entries restrict each key to its
+   configured repository, including `--append-only` for the append-only
+   repository, and the running container's config can be reloaded.
 3. The append-only key can initialize a repository, create an archive, restore
    a file with the expected content, and run `borg check`.
 4. The standard key can initialize a repository and create an archive.

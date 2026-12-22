@@ -53,18 +53,20 @@ printf '%s\n' "container integration test payload" >"$TEST_WORKDIR/data/payload.
 }
 echo "PASS: The container starts and its SSH healthcheck passes."
 
-"${COMPOSE[@]}" exec -T --user backup server /usr/local/bin/reload.sh
 AUTHORIZED_KEYS="$("${COMPOSE[@]}" exec -T --user backup server cat /run/user/backup/authorized_keys)"
 
 if ! grep -Fq 'command="borg serve --restrict-to-repository /backup/append-only --append-only",restrict' <<<"$AUTHORIZED_KEYS"; then
-    echo "ERROR: The append-only repository key was not restricted as configured." >&2
+    echo "ERROR: Startup did not restrict the append-only repository key as configured." >&2
     exit 1
 fi
 
 if ! grep -Fq 'command="borg serve --restrict-to-repository /backup/standard",restrict' <<<"$AUTHORIZED_KEYS"; then
-    echo "ERROR: The standard repository key was not restricted as configured." >&2
+    echo "ERROR: Startup did not restrict the standard repository key as configured." >&2
     exit 1
 fi
-echo "PASS: Reload applies repository restrictions and append-only mode."
+echo "PASS: Startup loads repository restrictions and append-only mode."
+
+"${COMPOSE[@]}" exec -T --user backup server /usr/local/bin/reload.sh
+echo "PASS: The running container's config can be reloaded."
 
 "${COMPOSE[@]}" exec -T client /bin/sh /usr/local/bin/client-tests.sh

@@ -25,4 +25,6 @@ if [ ! -r /config ] || [ ! -x /config ]; then
     exit 1
 fi
 
+/usr/local/bin/reload.sh
+
 exec "$@"
