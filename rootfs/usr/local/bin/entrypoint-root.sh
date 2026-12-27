@@ -18,6 +18,11 @@ mkdir -p -m 700 /run/user/backup
 chown backup:backup /run/user/backup
 
 # Adjust permissions on volumes
-chown -R backup:backup /keys /backup
+if [ "$(stat -c %U:%G /keys)" != "backup:backup" ]; then
+    chown backup:backup /keys
+fi
+if [ "$(stat -c %U:%G /backup)" != "backup:backup" ]; then
+    chown backup:backup /backup
+fi
 
 exec su-exec backup /usr/local/bin/entrypoint.sh "$@"
